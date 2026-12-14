@@ -1,10 +1,11 @@
-// Package save отвечает за сохраниение даты
+// Package save отвечает за сохранение даты
 package save
 
 import (
 	"encoding/json"
 	"errors"
 	"os"
+	"path/filepath"
 )
 
 type Stats struct {
@@ -12,7 +13,18 @@ type Stats struct {
 	Language  string `json:"language"`
 }
 
-const statsFile = "stats.json"
+var statsFile = func() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		return "stats.json"
+	}
+	dir = filepath.Join(dir, "labigo")
+
+	// perm - владелец может и редактировать и читать, все остальные - нет
+	_ = os.MkdirAll(dir, 0o755)
+
+	return filepath.Join(dir, "stats.json")
+}()
 
 func LoadFromFile() (Stats, error) {
 	// стандарт
