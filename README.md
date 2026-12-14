@@ -12,103 +12,221 @@ A simple console maze game I created to teach myself Go. / Простенька�
 - [Controls](#controls) / [Управление](#управление)
 - [Field Legend](#field-legend) / [Обозначения на поле](#обозначения-на-поле)
 
+---
+
 ## About the Game
 
-**LabiGo** is a console game where you control a player (`✖`) on a field littered with asteroids (`■`). The goal is to reach the finish flag (`⚑`) without stepping on an asteroid. The field is randomly generated for each new game.
-
-Written in Go, using only the standard library.
+**LabiGo** is a console-based maze game where the player must navigate through a procedurally generated maze and reach the finish while avoiding dangerous obstacles.
 
 ## Features
 
-- Procedurally generated field
-- Random placement of the player, finish, and asteroids
-- Turn-based movement with wrap-around edges
-- Multiple commands per turn (e.g., `wasd`)
+- **Procedural Maze Generation** — randomly generated mazes every time.
+- **Maze Validation** — generated mazes are checked to ensure they meet the required correctness conditions.
+- **Difficulty Settings** — adjustable game difficulty.
+- **Result Persistence** — game results are saved for subsequent use.
+- **Localization** — Russian and English interface languages.
+- **Console Interface** — lightweight gameplay without graphical dependencies.
+- **Turn-Based Movement** — player movement is controlled through keyboard commands.
+
+## Project Structure
+
+```text
+LabiGO/
+├── cmd/
+│   └── main/
+│       └── main.go          # Application entry point; starts the game
+│
+├── internal/
+│   ├── field/
+│   │   ├── field.go         # Field representation, rendering and position helpers
+│   │   ├── generator.go     # Random field generation
+│   │   ├── movement.go      # Player movement and edge wrapping
+│   │   └── validation.go    # Generated field solvability validation
+│   │
+│   ├── game/
+│   │   ├── game.go          # Main game loop, turns and game flow
+│   │   └── state.go         # Game state and current settings
+│   │
+│   ├── save/
+│   │   └── scores.go        # Loading and saving player statistics
+│   │
+│   └── ui/
+│       ├── console.go       # Console input and screen clearing
+│       ├── menu.go          # Main menu and help screen
+│       └── translations.go  # Russian and English interface translations
+│
+├── go.mod
+├── .gitignore
+└── README.md
+```
 
 ## Requirements
 
-- Go 1.22 or newer
+- Go 1.27.4 or newer.
+- A terminal or command-line environment.
+- No external Go dependencies are required.
 
 ## Installation
 
-Run directly:
+### Clone the repository
 
-    go run main.go
+```bash
+git clone https://github.com/Mirnoke/LabiGO.git
+cd LabiGO
+```
 
-Or build a binary:
+### Run directly
 
-    go build -o labigo main.go
-    ./labigo
+```bash
+go run ./cmd/main
+```
+
+### Build a binary
+
+```bash
+go build -o labigo ./cmd/main
+```
+
+Run the compiled application:
+
+```bash
+./labigo
+```
+
+On Windows:
+
+```powershell
+.\labigo.exe
+```
 
 ## Menu Commands
 
 | Command | Description |
 |---------|-------------|
-| `game` | New game |
-| `help` | Help |
-| `menu` | Return to menu |
-| `diff` | Change difficulty (easy / normal / hard) |
-| `lang` | Change language (ru / en) |
-| `exit` | Exit |
+| `game` | Start a new game |
+| `help` | Display help |
+| `menu` | Return to the main menu |
+| `diff` | Change difficulty (`easy` / `normal` / `hard`) |
+| `lang` | Change interface language (`ru` / `en`) |
+| `exit` | Exit the application |
 
 ## Controls
 
 | Key | Action |
 |-----|--------|
-| `w` | Up |
-| `s` | Down |
-| `a` | Left |
-| `d` | Right |
+| `w` | Move up |
+| `s` | Move down |
+| `a` | Move left |
+| `d` | Move right |
 
-> You can enter several commands in a row
+You can enter several movement commands in a row (for example, `wasd`).
 
 ## Field Legend
 
 | Symbol | Meaning |
 |--------|---------|
 | `.` | Empty space |
-| `■` | Asteroid (death) |
+| `■` | Asteroid |
 | `✖` | Player |
 | `⚑` | Finish |
 
+---
+
 ## Об игре
 
-**LabiGo** - консольная игра, в которой вы управляете игроком (`✖`) на поле, усеянном астероидами (`■`). Цель — добраться до финишного флага (`⚑`), не наступив на астероид. Поле генерируется случайным образом при каждой новой игре.
-
-Написана на Go, использует только стандартную библиотеку.
+**LabiGo** — консольная игра-лабиринт, в которой игроку необходимо пройти процедурно сгенерированный лабиринт и добраться до финиша, избегая опасных препятствий.
 
 ## Возможности
 
-- Процедурно генерируемое поле
-- Случайное размещение игрока, финиша и астероидов
-- Пошаговое перемещение с переходом через края поля
-- Несколько команд за один ход (например, `wasd`)
+- **Процедурная генерация лабиринтов** — случайное создание лабиринтов каждый раз.
+- **Проверка корректности лабиринтов** — сгенерированные лабиринты проходят проверку перед использованием в игре.
+- **Настройка сложности** — возможность изменять сложность игры.
+- **Сохранение результатов** — результаты игровых сессий сохраняются для последующего использования.
+- **Локализация** — русский и английский языки интерфейса.
+- **Консольный интерфейс** — игра не требует графических зависимостей.
+- **Пошаговое управление** — перемещение игрока осуществляется с помощью клавиатурных команд.
+
+## Структура проекта
+
+```text
+LabiGO/
+├── cmd/
+│   └── main/
+│       └── main.go          # Точка входа в приложение, запуск игры
+│
+├── internal/
+│   ├── field/
+│   │   ├── field.go         # Представление, отрисовка поля и поиск позиций
+│   │   ├── generator.go     # Генерация случайного игрового поля
+│   │   ├── movement.go      # Перемещение игрока и переход через края поля
+│   │   └── validation.go    # Проверка проходимости сгенерированного поля
+│   │
+│   ├── game/
+│   │   ├── game.go          # Основной игровой цикл, обработка ходов и логика игры
+│   │   └── state.go         # Состояние игры и текущие настройки
+│   │
+│   ├── save/
+│   │   └── scores.go        # Загрузка и сохранение игровой статистики
+│   │
+│   └── ui/
+│       ├── console.go       # Ввод команд и очистка консоли
+│       ├── menu.go          # Главное меню и экран справки
+│       └── translations.go  # Переводы интерфейса на русский и английский
+│
+├── go.mod
+├── .gitignore
+└── README.md
+```
 
 ## Требования
 
-- Go 1.22 или новее
+- Go 1.27.4 или новее.
+- Терминал или командная строка.
+- Внешние Go-зависимости не требуются.
 
 ## Установка
 
-Запуск напрямую:
+### Клонирование репозитория
 
-    go run main.go
+```bash
+git clone https://github.com/Mirnoke/LabiGO.git
+cd LabiGO
+```
 
-Или сборка бинарника:
+### Запуск напрямую
 
-    go build -o labigo main.go
-    ./labigo
+```bash
+go run ./cmd/main
+```
+
+### Сборка исполняемого файла
+
+```bash
+go build -o labigo ./cmd/main
+```
+
+Запуск собранного приложения:
+
+```bash
+./labigo
+```
+
+В Windows:
+
+```powershell
+.\labigo.exe
+```
 
 ## Команды меню
 
 | Команда | Описание |
 |---------|----------|
-| `game` | Новая игра |
-| `help` | Справка |
-| `menu` | Вернуться в меню |
-| `diff` | Сменить сложность (easy / normal / hard) |
-| `lang` | Сменить язык (ru / en) |
-| `exit` | Выйти |
+| `game` | Начать новую игру |
+| `help` | Показать справку |
+| `menu` | Вернуться в главное меню |
+| `diff` | Изменить сложность (`easy` / `normal` / `hard`) |
+| `lang` | Изменить язык интерфейса (`ru` / `en`) |
+| `exit` | Выйти из приложения |
 
 ## Управление
 
@@ -119,13 +237,13 @@ Or build a binary:
 | `a` | Влево |
 | `d` | Вправо |
 
-> Можно вводить сразу несколько комманд подряд
+Можно вводить несколько команд перемещения подряд (например, `wasd`).
 
 ## Обозначения на поле
 
 | Символ | Значение |
 |--------|----------|
-| `.` | Пустота |
-| `■` | Астероид (смерть) |
+| `.` | Пустое пространство |
+| `■` | Астероид |
 | `✖` | Игрок |
 | `⚑` | Финиш |
