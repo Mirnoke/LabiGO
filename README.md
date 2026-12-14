@@ -51,8 +51,6 @@ Or build a binary:
 | `lang` | Change language (ru / en) |
 | `exit` | Exit |
 
-> The `diff` and `lang` commands are not implemented yet.
-
 ## Controls
 
 | Key | Action |
@@ -111,8 +109,6 @@ Or build a binary:
 | `diff` | Сменить сложность (easy / normal / hard) |
 | `lang` | Сменить язык (ru / en) |
 | `exit` | Выйти |
-
-> Команды `diff` и `lang` пока не реализованны
 
 ## Управление
 
