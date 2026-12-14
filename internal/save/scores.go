@@ -20,7 +20,7 @@ var statsFile = func() string {
 	}
 	dir = filepath.Join(dir, "labigo")
 
-	// perm - владелец может и редактировать и читать, все остальные - нет
+	// perm - владелец читает и пишет, остальные только читают
 	_ = os.MkdirAll(dir, 0o755)
 
 	return filepath.Join(dir, "stats.json")
